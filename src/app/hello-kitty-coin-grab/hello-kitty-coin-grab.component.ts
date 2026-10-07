@@ -1,5 +1,5 @@
-import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, HostListener, PLATFORM_ID, inject } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 
 // ── Canvas constants ─────────────────────────────────────────────────────────
@@ -117,9 +117,13 @@ export class HelloKittyCoinGrabComponent implements AfterViewInit, OnDestroy {
   private bgX        = 0;   // background scroll offset
   private animId: number | null = null;
 
-  constructor(private router: Router) {}
+  private router = inject(Router);
+
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   ngAfterViewInit(): void {
+    // Canvas and requestAnimationFrame only exist in the browser (not during SSR prerender)
+    if (!this.isBrowser) return;
     this.canvas = this.canvasRef.nativeElement;
     this.ctx    = this.canvas.getContext('2d')!;
     this.spawnInitialCoins();

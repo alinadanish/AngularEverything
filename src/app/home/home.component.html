@@ -20,9 +20,9 @@
 
   <!-- Feature cards grid -->
   <main class="cards-grid">
+    @for (feature of features; track feature.route) {
     <div
       class="card"
-      *ngFor="let feature of features"
       [style.--card-color]="feature.color"
       [style.--accent-color]="feature.accentColor"
       (click)="navigate(feature.route)"
@@ -36,13 +36,16 @@
         <h2 class="card-title">{{ feature.title }}</h2>
         <p class="card-desc">{{ feature.description }}</p>
         <div class="card-tags">
-          <span class="tag" *ngFor="let tag of feature.tags">{{ tag }}</span>
+          @for (tag of feature.tags; track tag) {
+            <span class="tag">{{ tag }}</span>
+          }
         </div>
         <div class="card-cta">
           Explore <span class="arrow">→</span>
         </div>
       </div>
     </div>
+    }
   </main>
 
   <!-- Footer -->
